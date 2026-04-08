@@ -1,0 +1,40 @@
+version: 1
+audit:
+  assumed_block_threads: 256
+  min_estimated_occupancy: 0.5
+  high_resource_pressure_ratio: 0.8
+hardware_profiles:
+  cuda:
+    default:
+      profile_source: config_generic_cuda_sm80_plus
+      warp_size: 32
+      max_threads_per_sm: 2048
+      max_blocks_per_sm: 32
+      max_warps_per_sm: 64
+      registers_per_sm: 65536
+      shared_memory_per_sm: 102400
+  rocm:
+    default:
+      profile_source: config_generic_amdgpu
+      max_waves_per_cu: 40
+      lds_bytes_per_cu: 65536
+      max_vgpr_per_thread: 256
+      max_sgpr_per_wave: 128
+  intel_sycl:
+    default:
+      profile_source: config_generic_intel_gpu
+      max_grf_per_thread: 256
+      max_threads_per_eu: 8
+target_overrides:
+  "cuda:sm_90":
+    assumed_block_threads: 256
+  "cuda:sm_100":
+    assumed_block_threads: 256
+  "cuda:sm_120":
+    assumed_block_threads: 256
+  "rocm:gfx942":
+    assumed_block_threads: 256
+  "rocm:gfx950":
+    assumed_block_threads: 256
+  "intel_sycl:intel_gpu_dg2_g10":
+    high_resource_pressure_ratio: 0.75
